@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchLens — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="blip" aria-hidden="true"></span>
+    <div>
+      <h1>LaunchLens</h1>
+      <p class="tagline">Token launch radar — protocols with no token yet, ranked by what their launch would be worth.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="model-strip" id="modelStrip" aria-label="How the ranking works"></section>
+
+<nav class="controls" aria-label="Board controls">
+  <label class="ctl grow">Search
+    <input id="q" type="search" placeholder="Protocol name or slug…" autocomplete="off">
+  </label>
+  <label class="ctl">Category
+    <select id="category"></select>
+  </label>
+  <label class="ctl">Chain
+    <select id="chain"></select>
+  </label>
+  <label class="ctl">Scope
+    <select id="scope">
+      <option value="all">All candidates</option>
+      <option value="watchlist">Watchlist only</option>
+      <option value="early">Below the floor (early)</option>
+    </select>
+  </label>
+  <label class="ctl">Sort by
+    <select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7d growth</option>
+      <option value="age">Age (no token longest)</option>
+    </select>
+  </label>
+</nav>
+
+<main id="boardWrap">
+  <p class="count" id="count"></p>
+  <table class="board" id="board">
+    <thead>
+      <tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+        <th class="num">Implied value</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<section id="detail" hidden></section>
+
+<footer>
+  <p>Implied value = TVL × category multiple (calibrated on this snapshot's token-bearing protocols,
+  shrunk toward the global median) × momentum factor (7-day TVL change) × maturity factor (time running
+  with no token). An implied value is this radar's own claim, not a prediction that a token will launch.
+  Data: the sealed DefiLlama snapshot named above; the page runs fully offline.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
